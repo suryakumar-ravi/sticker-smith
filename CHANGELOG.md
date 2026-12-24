@@ -3,6 +3,7 @@
 ## 1.1.0
 
 - `<StickerMaker active>`: false while another screen is over the editor, so Android's back button goes to that screen. True when it isn't given, as before.
+- Browsers no longer draw their own ring round a text field, which has a border already.
 
 ## 1.0.0 (2026-12-24)
 

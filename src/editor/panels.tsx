@@ -310,7 +310,7 @@ const styles = StyleSheet.create({
   shape: { flex: 1, minWidth: 0, alignItems: 'center', gap: 6 },
   shapeTile: { alignSelf: 'stretch', aspectRatio: 1, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   shapeLabel: { fontSize: 12 },
-  input: { height: 52, borderRadius: 16, borderWidth: 2, paddingHorizontal: 14, fontSize: 20 },
+  input: { height: 52, borderRadius: 16, borderWidth: 2, paddingHorizontal: 14, fontSize: 20, outlineWidth: 0 },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   back: { fontSize: 14 },
   more: { minHeight: 44, borderRadius: 14, borderWidth: 2, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' },
