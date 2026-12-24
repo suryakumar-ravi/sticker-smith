@@ -8,8 +8,8 @@ export { clipText, DEFAULT_KIT, makeKit, padFor } from './kit.js';
 export type { Kit, KitFont } from './kit.js';
 export { fade, hexColour, lightness } from './colour.js';
 export {
-  artBox, artPlace, BADGE_MAX, badgeOf, badgeSize, captionEdge, captionOf, captionSize, cleanLook, cornersOf, cornersPath, edgeOf, fitKept, inkOf, lineHeightOf,
-  LOOK_SHAPES, needsPath, outlineOf, outlineWidth, shapeOf, SHIFT_MAX, TILT_MAX, unit, withBadge, ZOOM_MAX, ZOOM_MIN,
+  artBox, artPlace, BADGE_MAX, badgeOf, badgeSize, captionEdge, captionOf, captionSize, cleanLook, cornersOf, cornersPath, edgeOf, EMOJI_FILL, fitKept, inkOf, lineHeightOf,
+  LOOK_SHAPES, needsPath, outlineOf, outlineWidth, shapeOf, SHIFT_MAX, TEXT_EDGE, TEXT_PAD, TILT_MAX, unit, withBadge, ZOOM_MAX, ZOOM_MIN,
 } from './look.js';
 export type { Corner, LookFont, LookOutline, LookShape, Photo, StickerLook } from './look.js';
 export { canvasTops, handled, isLinked, isText, layerId, moved, newPlace, place, roomFor, scaled, startSize, strokePath, toFront, withPoint } from './layers.js';

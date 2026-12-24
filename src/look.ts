@@ -119,6 +119,11 @@ export function fitKept(p: Pick<Photo, 'w' | 'h' | 'box'>, side: number): { left
   return { left: (side - b.w * k) / 2 - b.x * k, top: (side - b.h * k) / 2 - b.y * k, width: p.w * k, height: p.h * k };
 }
 
+/** On top: an emoji's share of its box, and the edge round words and the room round them, as shares of their size. */
+export const EMOJI_FILL = 0.74;
+export const TEXT_EDGE = 0.09;
+export const TEXT_PAD = 0.22;
+
 /** One corner's radii, x and y, in px. */
 export type Corner = { rx: number; ry: number };
 

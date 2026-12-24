@@ -47,6 +47,39 @@
       },
       "default": "./dist/index.js"
     },
+    "./native": {
+      "browser": {
+        "import": {
+          "types": "./dist/native/index.web.d.ts",
+          "default": "./dist/native/index.web.js"
+        },
+        "require": {
+          "types": "./dist/cjs/native/index.web.d.ts",
+          "default": "./dist/cjs/native/index.web.js"
+        },
+        "default": "./dist/native/index.web.js"
+      },
+      "react-native": {
+        "import": {
+          "types": "./dist/native/index.d.ts",
+          "default": "./dist/native/index.js"
+        },
+        "require": {
+          "types": "./dist/cjs/native/index.d.ts",
+          "default": "./dist/cjs/native/index.js"
+        },
+        "default": "./dist/native/index.js"
+      },
+      "import": {
+        "types": "./dist/native/index.web.d.ts",
+        "default": "./dist/native/index.web.js"
+      },
+      "require": {
+        "types": "./dist/cjs/native/index.web.d.ts",
+        "default": "./dist/cjs/native/index.web.js"
+      },
+      "default": "./dist/native/index.web.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
