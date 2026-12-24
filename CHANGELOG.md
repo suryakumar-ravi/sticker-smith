@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0 (2026-12-24)
+## 1.0.0 (2026-12-24)
 
-The first release.
+The first release. From here on, breaking changes come only in major versions.
 
 - `sticker-smith`: the engine, with no dependencies. Cut-outs by colour, wand, lasso, brush and shape, with undo and redo; die-cut outlines; recipes and their layout; layers and pen lines; linked pictures on top; still and moving sticker files known by their bytes; ids and base64; the editor's state as a pure reducer; and `StickerMaker`, a maker with no UI.
 - `sticker-smith/native`: `stickerEngine`, an Android module that finds subjects with Google Play services and captures and finishes stickers, and a canvas engine for browsers. The pixel work is the same in Kotlin and TypeScript.
