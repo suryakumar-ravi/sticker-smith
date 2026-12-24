@@ -18,7 +18,54 @@
 
 ## Contents
 
-[What it runs on](#what-it-runs-on) · [Install](#install) · [The editor](#the-editor) · [A UI of your own](#a-ui-of-your-own) · [Cutting out and finishing](#cutting-out-and-finishing) · [The engine](#the-engine) · [The kit](#the-kit) · [Questions](#questions) · [Limits](#limits)
+[Features](#features-and-what-each-one-does-for-you) · [Good for](#good-for) · [What it runs on](#what-it-runs-on) · [Install](#install) · [The editor](#the-editor) · [A UI of your own](#a-ui-of-your-own) · [Cutting out and finishing](#cutting-out-and-finishing) · [The engine](#the-engine) · [The kit](#the-kit) · [Questions](#questions) · [Limits](#limits)
+
+## Features, and what each one does for you
+
+### Cutting the subject out
+
+- **Automatic background removal.** On Android, Google Play services' on-device model finds the people, animals and things in a photo. In browsers, and until the model has arrived, the photo is cut by colour. *Someone picks a photo and has a sticker to work on, with no upload, no waiting on a server, and no bill for you.*
+- **Tap to choose.** With several subjects in the photo, tap one to leave it out or put it back. *A group photo becomes a sticker of one person in a few taps.*
+- **Lasso, eraser, restore brush and magic wand.** Draw round what to keep, rub out what's left, paint back what was lost, or tap a colour to clear it. *No automatic cut is right every time. People can fix it where they are instead of giving up.*
+- **Ready shapes.** Whole photo, circle, square, heart or star. *A good sticker even from a photo with no clear subject.*
+- **Undo and redo on every step.** *People try things when nothing can be spoiled.*
+
+### Making it look like a sticker
+
+- **Die-cut outline.** None, thin or thick, following the exact shape of everything on the sticker, words and emoji included. *It stands out on light and dark chats alike.*
+- **Frames.** Free, circle, soft, blob or square. *One tap gives a set of stickers the same look.*
+- **Captions and words on top.** Bold or handwritten, in your colours, above or below. *Reactions and jokes, the stickers people send most, need words.*
+- **Emoji, pictures and your own art.** Each is a layer to drag, pinch and twist. *Your brand, characters or props can be part of every sticker.*
+- **Freehand drawing.** Three widths, eight colours, undo and redo. *A moustache is always one line away.*
+- **Tilt, zoom and place.** *The subject fills the sticker instead of floating in it.*
+
+### A file that's ready to send
+
+- **Transparent 512 × 512 WebP, 100 kB at most.** The quality steps down until the file fits, and both limits are yours to change. *Quick to send on slow connections, and cheap to store.*
+- **An id made from the picture.** The same bytes always give the same id. *Send and store each sticker once, and spot duplicates, without a server handing out ids.*
+- **What's on it, as words.** The caption, emoji and art come back with the sticker, and on Android what the photo shows. *Sticker search works from the first day.*
+- **A recipe as well as a picture.** The look is a few fields of JSON. *Keep it, and start the next sticker with the same look.*
+
+### Fitting your app
+
+- **Your colours, fonts and words.** Light and dark themes come with it, and every text can be replaced. *It looks like part of your app, in any language.*
+- **Your pickers.** Pass your own gallery, camera, emoji picker and art. *No second photo library, and no permissions you didn't ask for.*
+- **Pick the tabs.** Show only the tools you want, in your order. *A quick "photo to sticker" flow or a full studio, from one component.*
+- **Asks before losing work.** Closing with something unsaved shows a question. *No lost stickers from a stray tap.*
+- **Labels for screen readers.** *People who can't see the buttons can still find them.*
+
+### Built to be relied on
+
+- **Three layers.** The editor sits on a headless maker, which sits on a plain TypeScript engine. *Start with the component. If you outgrow its look, keep the logic and draw your own.*
+- **The engine has no dependencies** and runs in Node, browsers and React Native. *Cut, outline or check sticker files on a server or in tests with the same code.*
+- **One set of rules for the phone and the web.** The brush, lasso, wand, shapes and outline follow the same steps in Kotlin and TypeScript. *The tools behave alike wherever people make stickers.*
+- **Safe with other people's files.** File types are read from their bytes, not their names, and `cleanLook` and `cleanTops` check recipes that come from outside. *You can accept stickers from other users with less to worry about.*
+- **Errors with codes**, such as `no-file`, `bad-image` and `too-big`. *You can show the right message rather than "something went wrong".*
+- **Tested.** Over 140 automatic tests, and the editor tried by touch on an Android 15 emulator and in a browser.
+
+## Good for
+
+Chat and messaging apps, dating and community apps, photo editors, reaction and meme makers, greeting cards, pet and family albums, children's apps, and shops that need a product cut out of its photo.
 
 ## What's in it
 
