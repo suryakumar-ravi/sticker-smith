@@ -35,6 +35,8 @@ export interface StickerMakerProps extends Pick<MakerOptions, 'kit' | 'stage' | 
   tabs?: readonly Tab[];
   /** Space to leave for the phone's bars, as from react-native-safe-area-context. */
   insets?: { top?: number; bottom?: number };
+  /** Whether the editor's screen is the one in front. False lets Android's back button go to what's over it. True by default. */
+  active?: boolean;
   style?: StyleProp<ViewStyle>;
   /** A wide button at the bottom that also finishes the sticker: "Save and send", say. */
   action?: string;
@@ -54,7 +56,7 @@ const NOTICE_MS = 3500;
 
 /** `StickerMaker` with an engine given: each platform's entry gives its own. */
 export function StickerMakerView({
-  engine, kit, stage, art, look, picture, photo, pickPhoto, takePhoto, theme, strings: said, tabs = TABS, insets, style, action, renderLink, renderAdd, onNotice, onDone, onCancel,
+  engine, kit, stage, art, look, picture, photo, pickPhoto, takePhoto, theme, strings: said, tabs = TABS, insets, active = true, style, action, renderLink, renderAdd, onNotice, onDone, onCancel,
 }: StickerMakerProps & { engine: StickerEngine }) {
   const t = useMemo<EditorTheme>(() => ({ ...LIGHT_THEME, ...theme, fonts: { ...LIGHT_THEME.fonts, ...theme?.fonts } }), [theme]);
   const strings = useMemo(() => makeStrings(said), [said]);
@@ -90,13 +92,13 @@ export function StickerMakerView({
     else onCancel();
   }, [maker, by, onCancel]);
   useEffect(() => {
-    if (Platform.OS === 'web') return;
+    if (Platform.OS === 'web' || !active) return;
     const back = BackHandler.addEventListener('hardwareBackPress', () => {
       leave();
       return true;
     });
     return () => back.remove();
-  }, [leave]);
+  }, [active, leave]);
 
   const finish = async (which: DoneBy) => {
     if (by) return;

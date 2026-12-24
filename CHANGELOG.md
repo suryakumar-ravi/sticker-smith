@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- `<StickerMaker active>`: false while another screen is over the editor, so Android's back button goes to that screen. True when it isn't given, as before.
+
 ## 1.0.0 (2026-12-24)
 
 The first release. From here on, breaking changes come only in major versions.

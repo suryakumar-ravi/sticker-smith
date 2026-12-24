@@ -133,6 +133,7 @@ It fills its parent. The buttons wait for the promise `onDone` gives, and closin
 | `theme`, `strings` | The editor's own colours and fonts (`LIGHT_THEME`, `DARK_THEME`), and its words. Give only what changes. |
 | `tabs` | Which tabs show, in order: `start`, `cut`, `shape`, `text`, `layers`, `draw`, `outline`. |
 | `insets`, `style`, `stage` | Room for the phone's bars, the root's style, and the canvas's size. |
+| `active` | `false` while another screen is over the editor, so Android's back button goes there. With React Navigation or Expo Router: `active={useIsFocused()}`. |
 | `action` | A wide button at the bottom, "Save and send" say. `onDone(sticker, by)` says which button it was. |
 | `renderAdd` | What the Add tab shows in place of emoji and art: `(add) => <YourPicker onPick={(e) => add({ kind: 'emoji', e })} />`. |
 | `renderLink` | Draws a linked picture layer, if you'd rather it moved or was cached. |
