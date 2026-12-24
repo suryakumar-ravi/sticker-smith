@@ -1,0 +1,25 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.stickersmith'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.stickersmith"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+}
+
+dependencies {
+  // The cut-out and the image labels, both from Google Play services, so an app carries no model.
+  implementation 'com.google.android.gms:play-services-mlkit-subject-segmentation:16.0.0-beta1'
+  implementation 'com.google.android.gms:play-services-mlkit-image-labeling:16.0.8'
+  // ModuleInstallClient, to ask Play services for the models ahead of the first photo.
+  implementation 'com.google.android.gms:play-services-base:18.5.0'
+  // A photo's EXIF orientation, so a phone photo isn't cut out on its side.
+  implementation 'androidx.exifinterface:exifinterface:1.4.1'
+}

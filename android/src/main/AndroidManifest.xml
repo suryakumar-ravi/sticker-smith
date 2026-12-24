@@ -1,0 +1,3 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- The models' download at install is for the app to ask for: see the README. Two libraries can't both set it. -->
+</manifest>
