@@ -1,0 +1,73 @@
+{
+  "name": "sticker-smith",
+  "version": "0.1.0",
+  "description": "Sticker maker for React Native, Expo and the web: cut the subject out of a photo, add a shape, caption, layers, drawing and a die-cut outline, and get a finished WebP. Pure TypeScript engine with no dependencies, an Android native module, and an editor to drop in.",
+  "keywords": [
+    "sticker",
+    "sticker-maker",
+    "cutout",
+    "background-removal",
+    "subject-segmentation",
+    "photo-editor",
+    "image-editor",
+    "outline",
+    "webp",
+    "layers",
+    "lasso",
+    "magic-wand",
+    "react-native",
+    "expo",
+    "expo-module",
+    "android",
+    "typescript"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/suryakumar-ravi/sticker-smith.git"
+  },
+  "homepage": "https://github.com/suryakumar-ravi/sticker-smith#readme",
+  "bugs": {
+    "url": "https://github.com/suryakumar-ravi/sticker-smith/issues"
+  },
+  "author": "Surya",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      },
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node scripts/cjs-package.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
