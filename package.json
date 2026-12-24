@@ -80,6 +80,39 @@
       },
       "default": "./dist/native/index.web.js"
     },
+    "./editor": {
+      "browser": {
+        "import": {
+          "types": "./dist/editor/index.web.d.ts",
+          "default": "./dist/editor/index.web.js"
+        },
+        "require": {
+          "types": "./dist/cjs/editor/index.web.d.ts",
+          "default": "./dist/cjs/editor/index.web.js"
+        },
+        "default": "./dist/editor/index.web.js"
+      },
+      "react-native": {
+        "import": {
+          "types": "./dist/editor/index.d.ts",
+          "default": "./dist/editor/index.js"
+        },
+        "require": {
+          "types": "./dist/cjs/editor/index.d.ts",
+          "default": "./dist/cjs/editor/index.js"
+        },
+        "default": "./dist/editor/index.js"
+      },
+      "import": {
+        "types": "./dist/editor/index.web.d.ts",
+        "default": "./dist/editor/index.web.js"
+      },
+      "require": {
+        "types": "./dist/cjs/editor/index.web.d.ts",
+        "default": "./dist/cjs/editor/index.web.js"
+      },
+      "default": "./dist/editor/index.web.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
