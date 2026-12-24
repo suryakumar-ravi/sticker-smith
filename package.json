@@ -1,10 +1,13 @@
 {
   "name": "sticker-smith",
   "version": "0.1.0",
-  "description": "Sticker maker for React Native, Expo and the web: cut the subject out of a photo, add a shape, caption, layers, drawing and a die-cut outline, and get a finished WebP. Pure TypeScript engine with no dependencies, an Android native module, and an editor to drop in.",
+  "description": "Sticker maker for React Native, Expo and the web: on-device background removal, die-cut outlines, captions, emoji, layers and drawing, saved as a small WebP. Drop in the editor, or use the headless maker or the dependency-free engine.",
   "keywords": [
     "sticker",
     "sticker-maker",
+    "sticker-editor",
+    "remove-background",
+    "chat",
     "cutout",
     "background-removal",
     "subject-segmentation",
