@@ -1,6 +1,26 @@
 # sticker-smith
 
-**A sticker maker for React Native, Expo and the web.** Pick a photo, cut the subject out, frame or outline it, add a caption, emoji, pictures and drawing on top, and get a finished WebP with its size and a stable id. Use the whole editor as one component, build your own UI on a headless maker, or use only the pixel engine.
+[![npm](https://img.shields.io/npm/v/sticker-smith)](https://www.npmjs.com/package/sticker-smith) [![MIT](https://img.shields.io/npm/l/sticker-smith)](LICENSE)
+
+**A sticker maker for React Native, Expo and the web.** Pick a photo, remove the background, add an outline, a caption, emoji, pictures and drawing, and get a finished transparent WebP: the kind of sticker maker chat apps have, ready to drop into yours.
+
+![Making a sticker on Android: cutting a dog out with the lasso, adding a caption, adding an emoji, and the finished sticker with its white outline](https://raw.githubusercontent.com/suryakumar-ravi/sticker-smith/main/docs/editor.png)
+
+```tsx
+<StickerMaker photo={uri} onDone={(sticker) => save(sticker.id, sticker.bytes)} onCancel={close} />
+```
+
+- **Background removal on the device.** No server, no API key, no cost per photo. Photos never leave the device.
+- **Fix the cut by hand.** Lasso, eraser, restore brush, magic wand and shapes, all with undo and redo.
+- **Die-cut outlines, captions, emoji, your own art and freehand drawing**, on layers people drag, pinch and twist.
+- **A small, finished file.** A 512 × 512 WebP of at most 100 kB, with an id made from its bytes.
+- **Three ways in.** Use the whole editor as one component, build your own UI on a headless maker, or use only the pixel engine.
+
+## Contents
+
+[What it runs on](#what-it-runs-on) · [Install](#install) · [The editor](#the-editor) · [A UI of your own](#a-ui-of-your-own) · [Cutting out and finishing](#cutting-out-and-finishing) · [The engine](#the-engine) · [The kit](#the-kit) · [Questions](#questions) · [Limits](#limits)
+
+## What's in it
 
 | Entry point | What it is | Needs |
 |---|---|---|
@@ -15,8 +35,6 @@
 | Android | Finds people, animals and things with the on-device subject model of Google Play services | Needs a development or release build |
 | Web | Finds the subject by colour, which suits plain backgrounds | No model to download |
 | iOS, Expo Go | None yet: `stickerEngine.available()` is `false` and photos can't be opened | You can pass an `engine` of your own |
-
-Photos never leave the device.
 
 ## Install
 
@@ -161,6 +179,16 @@ const kit = makeKit({
 ```
 
 It holds the colours, fonts, limits, outline widths, output side and most bytes. Devices that draw each other's recipes should share one. Load the fonts before the editor shows.
+
+## Questions
+
+**`stickerEngine.available()` is `false`.** The native module isn't in this build. Expo Go can't load it: make a development build with `npx expo run:android`, and build again after installing.
+
+**The first cut-out keeps too much background.** The subject model is still downloading, so the photo was cut by colour. `await stickerEngine.prepare()` says `ready`, `downloading` or `unavailable`; call it early, or have the model fetched with the app as shown under [Install](#install).
+
+**Can I use only the background removal?** Yes: `stickerEngine.open(uri, 1024)` gives the cut-out as a PNG's URI. See [Cutting out and finishing](#cutting-out-and-finishing).
+
+**Can I use my own segmentation model?** Yes. Pass an `engine` with the same few methods as `stickerEngine`, or give a mask to `subjectsFromMask`.
 
 ## Limits
 
